@@ -1,0 +1,30 @@
+// const mongoose = require("mongoose");
+
+// const contactSchema = new mongoose.Schema({
+//   name: String,
+//   email: String,
+//   mobile: String,
+//   type: String,
+//   message: String,
+//   createdAt: {
+//     type: Date,
+//     default: Date.now
+//   }
+// });
+
+// module.exports = mongoose.model("Contact", contactSchema);
+
+
+
+
+
+const mongoose = require("mongoose");
+
+const contactSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  mobile: String,
+  message: String
+});
+
+module.exports = mongoose.model("Contact", contactSchema);
