@@ -115,7 +115,7 @@ const User = require("../models/User");
 // ================= REGISTER =================
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body;
 
     // Check if user already exists
     const existingUser = await User.findOne({ email });
@@ -131,12 +131,22 @@ router.post("/register", async (req, res) => {
       name,
       email,
       password: hashedPassword,
+      role: role || "patient",
     });
 
     await newUser.save();
 
+    const token = jwt.sign(
+      { id: newUser._id, role: newUser.role },
+      "secretkey",
+      { expiresIn: "1d" }
+    );
+
     res.status(201).json({
       message: "User registered successfully",
+      token,
+      name: newUser.name,
+      role: newUser.role,
     });
 
   } catch (error) {
@@ -172,8 +182,10 @@ router.post("/login", async (req, res) => {
 
     // 🔥 Important: Send name also
     res.status(200).json({
+      message: "Login successful",
       token,
-      name: user.name
+      name: user.name || user.email,
+      role: user.role || "patient",
     });
 
   } catch (error) {
