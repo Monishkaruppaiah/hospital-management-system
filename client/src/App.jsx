@@ -2,7 +2,7 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Home from "./pages/Home";
+import Home from "./pages/Home.jsx";
 import About from "./pages/About";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -15,7 +15,7 @@ import Pharmacy from "./pages/Pharmacy";
 import Dashboard from "./pages/Dashboard";
 import Healthcare from "./pages/Healthcare";
 // import LabTests from "/LabTests";
-import LabTests from "./pages/Labtests";
+import LabTests from "./pages/LabTests";
 
 
 
